@@ -1,0 +1,10 @@
+﻿@using System.Globalization
+@using CcmFnb
+@using CcmFnb.Helpers
+@using CcmFnb.Models
+@using CcmFnb.Models.ViewModels
+@using CcmFnb.Services
+@using Microsoft.Extensions.Localization
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@* Every view gets the localizer, so no page ever types a visible string of its own. *@
+@inject IStringLocalizer<SharedResource> L

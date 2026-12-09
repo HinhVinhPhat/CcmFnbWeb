@@ -1,0 +1,351 @@
+/* ============================================================================
+   Customer Care Management - shared styles (design.md section 2).
+   The palette lives here and nowhere else; pages use classes or the CSS
+   variables, never a raw colour value. The dark palette is the same set of
+   names re-declared under [data-theme="dark"], so switching the theme is one
+   attribute on <html> and no page changes.
+   ============================================================================ */
+:root {
+    --primary: #2563EB; --primary-hover: #1D4ED8; --primary-soft: #EFF6FF; --accent: #0D9488;
+    --bg-page: #F8FAFC; --bg-card: #FFFFFF; --bg-soft: #F8FAFC;
+    /* The frame is three surfaces, each with its own text colour, so the same partial works in both
+       themes: the sidebar, the topbar and the panel of the sign-in page. Both bars are slate tones,
+       one dark and one light, so the frame reads as one family and the page keeps its contrast. */
+    --bg-sidebar: #334155; --sidebar-fg: #E2E8F0; --sidebar-fg-strong: #FFFFFF;
+    --sidebar-hover: rgba(255, 255, 255, .12); --sidebar-line: rgba(255, 255, 255, .16);
+    --bg-topbar: #E2E8F0; --topbar-fg: #0F172A; --topbar-line: #CBD5E1;
+    --bg-brand: #334155;
+    --border: #E2E8F0;
+    --text: #0F172A; --text-muted: #475569; --text-on-dark: #E2E8F0; --text-on-primary: #FFFFFF;
+    --success: #16A34A; --success-soft: #DCFCE7; --success-ink: #166534;
+    --info: #0284C7; --info-soft: #E0F2FE; --info-ink: #075985;
+    --warning: #D97706; --warning-soft: #FEF3C7; --warning-ink: #92400E;
+    --danger: #DC2626; --danger-hover: #B91C1C; --danger-soft: #FEE2E2; --danger-ink: #991B1B;
+    --neutral: #64748B; --neutral-soft: #F1F5F9; --neutral-ink: #334155;
+    --standard-soft: #F1F5F9; --silver-soft: #E2E8F0; --silver-ink: #475569;
+    --gold-soft: #FEF3C7; --gold-ink: #92400E; --diamond-soft: #EDE9FE; --diamond-ink: #5B21B6;
+}
+
+/* Dark theme. The primary is lightened so that dark text on it stays readable, and every "soft"
+   background becomes a deep tint of its own hue instead of a pale one. */
+[data-theme="dark"] {
+    --primary: #60A5FA; --primary-hover: #93C5FD; --primary-soft: #1E3A5F; --accent: #2DD4BF;
+    --bg-page: #0B1220; --bg-card: #151E31; --bg-soft: #1C2740;
+    --bg-sidebar: #1E293B; --sidebar-fg: #E2E8F0; --sidebar-fg-strong: #FFFFFF;
+    --sidebar-hover: rgba(255, 255, 255, .08); --sidebar-line: rgba(255, 255, 255, .10);
+    --bg-topbar: #151E31; --topbar-fg: #E8EEF8; --topbar-line: #27334D;
+    --bg-brand: #1E293B;
+    --border: #27334D;
+    --text: #E8EEF8; --text-muted: #9FB0CC; --text-on-dark: #E2E8F0; --text-on-primary: #0B1220;
+    --success: #4ADE80; --success-soft: #14351F; --success-ink: #BBF7D0;
+    --info: #38BDF8; --info-soft: #0C2C43; --info-ink: #BAE6FD;
+    --warning: #FBBF24; --warning-soft: #3A2A08; --warning-ink: #FDE68A;
+    --danger: #F87171; --danger-hover: #FCA5A5; --danger-soft: #3D1417; --danger-ink: #FECACA;
+    --neutral: #94A3B8; --neutral-soft: #1C2740; --neutral-ink: #CBD5E1;
+    --standard-soft: #1F2A40; --silver-soft: #27334D; --silver-ink: #D7DEEA;
+    --gold-soft: #3A2A08; --gold-ink: #FDE68A; --diamond-soft: #2E1F4E; --diamond-ink: #DDD6FE;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', Inter, system-ui, sans-serif;
+    background: var(--bg-page);
+    color: var(--text);
+}
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- building blocks */
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; }
+
+.btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--border);
+    background: var(--bg-card); color: var(--text);
+}
+.btn:hover { background: var(--bg-soft); }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: var(--text-on-primary); }
+.btn-primary:hover { background: var(--primary-hover); }
+/* A dangerous action (cancelling a contract, deactivating a customer) wears this, and it always asks
+   for confirmation first. */
+.btn-danger { background: var(--danger); border-color: var(--danger); color: var(--text-on-primary); }
+.btn-danger:hover { background: var(--danger-hover); }
+
+.input {
+    width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px;
+    font-size: 14px; background: var(--bg-card); color: var(--text);
+}
+.input:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+/* The asterisk on a required field's label; each form prints the legend once (Common_RequiredHint). */
+.req::after { content: "*"; color: var(--danger); margin-left: 2px; }
+
+/* Badge: soft background, strong text - always with text, never colour alone. */
+.badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.b-success { background: var(--success-soft); color: var(--success-ink); }
+.b-info { background: var(--info-soft); color: var(--info-ink); }
+.b-warning { background: var(--warning-soft); color: var(--warning-ink); }
+.b-danger { background: var(--danger-soft); color: var(--danger-ink); }
+.b-neutral { background: var(--neutral-soft); color: var(--neutral-ink); }
+.g-standard { background: var(--standard-soft); color: var(--neutral-ink); }
+.g-silver { background: var(--silver-soft); color: var(--silver-ink); }
+.g-gold { background: var(--gold-soft); color: var(--gold-ink); }
+.g-diamond { background: var(--diamond-soft); color: var(--diamond-ink); }
+
+/* ---------------------------------------------------------------- sidebar and topbar */
+.nav-link {
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px;
+    font-size: 14px; color: var(--sidebar-fg);
+}
+.nav-link:hover { background: var(--sidebar-hover); }
+.nav-link.active { background: var(--primary); color: var(--text-on-primary); }
+.nav-link i { width: 20px; text-align: center; }
+
+.side { background: var(--bg-sidebar); border-right: 1px solid var(--sidebar-line); }
+.side-brand { color: var(--sidebar-fg-strong); border-color: var(--sidebar-line); }
+.side-foot { color: var(--sidebar-fg); border-color: var(--sidebar-line); }
+.side-name { color: var(--sidebar-fg-strong); }
+
+/* The icon sign-out sits on the sidebar's own surface, so it takes that surface's edge instead of
+   the light card chip a plain .btn would draw on the dark bar. */
+.side-foot .btn { background: transparent; border-color: var(--sidebar-line); color: var(--sidebar-fg); padding: 7px 10px; }
+.side-foot .btn:hover { background: var(--sidebar-hover); color: var(--sidebar-fg-strong); }
+
+/* The sign-in page has no sidebar, so its left panel carries the same tone on its own. */
+.brand-panel { background: var(--bg-brand); }
+
+/* The topbar carries the controls; on its own surface they need their own edge, or a card-coloured
+   chip on the light theme's grey bar would disappear into it. */
+.topbar { background: var(--bg-topbar); color: var(--topbar-fg); border-bottom: 1px solid var(--topbar-line); }
+.topbar .btn, .topbar .input { border-color: var(--topbar-line); }
+
+/* ---------------------------------------------------------------- table */
+.tbl { width: 100%; font-size: 14px; border-collapse: collapse; }
+.tbl th {
+    text-align: left; font-weight: 600; color: var(--text-muted); padding: 10px 16px;
+    background: var(--bg-soft); border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.tbl td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.tbl tbody tr:hover td { background: var(--bg-soft); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+/* Numeric headers sit in the middle of their column: .tbl th is an element selector and would
+   otherwise win over .num, leaving the label at the left edge over right-aligned values. */
+.tbl th.num { text-align: center; }
+
+/* On a phone a wide table is unreadable and scrolling it sideways hides the actions. A table marked
+   .tbl-cards turns each row into a card instead: the header row disappears and every cell shows the
+   label it belongs to, which the partial puts in data-label (design.md 3.4, 5.5). */
+@media (max-width: 767px) {
+    .tbl-cards thead { display: none; }
+    .tbl-cards, .tbl-cards tbody { display: block; width: 100%; }
+    .tbl-cards tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .tbl-cards tbody tr:hover td { background: transparent; }
+    .tbl-cards td {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+        border: 0; padding: 4px 16px; text-align: left; flex-wrap: wrap;
+    }
+    .tbl-cards td::before {
+        content: attr(data-label); flex: 0 0 45%; font-size: 12px; font-weight: 600;
+        color: var(--text-muted);
+    }
+    .tbl-cards td.num { text-align: left; }
+    /* The action cell holds two buttons that do not fit beside the label on a phone: give the label a
+       whole line and keep both buttons together, right-aligned (B02, M06). */
+    .tbl-cards td.text-right { justify-content: flex-end; }
+    .tbl-cards td.text-right::before { flex-basis: 100%; }
+}
+
+/* ---------------------------------------------------------------- tabs of a detail page */
+.tab-link {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; font-size: 14px;
+    font-weight: 600; color: var(--text-muted); border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+.tab-link:hover { color: var(--text); }
+.tab-link.active { color: var(--primary); border-bottom-color: var(--primary); }
+.tab-count {
+    background: var(--bg-soft); color: var(--text-muted); border-radius: 999px;
+    padding: 1px 8px; font-size: 12px;
+}
+
+/* ---------------------------------------------------------------- interaction timeline */
+.timeline { position: relative; margin-left: 8px; padding-left: 20px; border-left: 2px solid var(--border); }
+.timeline-item { position: relative; padding: 0 0 20px 4px; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot {
+    position: absolute; left: -27px; top: 6px; width: 10px; height: 10px; border-radius: 999px;
+    background: var(--primary); border: 2px solid var(--bg-card);
+}
+
+/* ---------------------------------------------------------------- confirmation dialog */
+.confirm-dialog { max-width: 26rem; width: calc(100% - 2rem); }
+.confirm-dialog::backdrop { background: rgba(15, 23, 42, .55); }
+/* A dialog that carries a form with a few fields (recording a contact) needs a little more room. */
+.confirm-dialog.dialog-wide { max-width: 34rem; }
+
+/* Satisfaction score: a visible radio plus its number and star, so the control never relies on
+   colour alone and stays usable when :has is not supported. */
+.score-choice {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; cursor: pointer;
+    border: 1px solid var(--border); border-radius: 8px; font-size: 14px; color: var(--text-muted);
+}
+.score-choice input { accent-color: var(--warning); }
+.score-choice:has(input:checked) {
+    background: var(--warning-soft); border-color: var(--warning); color: var(--warning-ink);
+}
+
+/* ---------------------------------------------------------------- helpers */
+.text-danger-ink { color: var(--danger); }
+
+.toast {
+    position: fixed; top: 16px; right: 16px; z-index: 60; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; font-size: 14px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, .12);
+}
+.toast-info { border-left: 4px solid var(--primary); }
+.toast-ok { border-left: 4px solid var(--success); }
+.toast-err { border-left: 4px solid var(--danger); }
+
+/* A message that must stay on screen (an action failed): an alert block at the top of the content. */
+.alert { display: flex; align-items: center; gap: .5rem; }
+.alert-err { border-left: 4px solid var(--danger); }
+.alert-err .alert-icon { color: var(--danger); }
+
+/* ---------------------------------------------------------------- KPI cards of the dashboard (M05) */
+.kpi { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit; }
+/* Icon sits to the left of the number, in a soft square so the two read as one block. */
+.kpi-head { display: flex; align-items: center; gap: 10px; }
+.kpi-icon {
+    flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px;
+    display: grid; place-items: center; font-size: 17px; background: var(--bg-soft);
+}
+/* A long money string must wrap inside the card instead of pushing past its edge. */
+.kpi-value { min-width: 0; font-size: 22px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.kpi-label { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+.kpi-hint { font-size: 12px; color: var(--text-muted); }
+.kpi-note { margin-top: 4px; font-size: 11.5px; color: var(--text-muted); font-style: italic; }
+
+/* The wide card of the second row (revenue): a bigger number in a rectangle that spans several columns. */
+.kpi-wide { padding: 1.25rem 1.5rem; }
+.kpi-wide .kpi-icon { width: 40px; height: 40px; font-size: 20px; }
+.kpi-wide .kpi-value { font-size: 30px; letter-spacing: -.01em; }
+.kpi-wide .kpi-label { font-size: 14px; }
+.kpi-wide .kpi-hint { font-size: 12.5px; }
+
+/* ---------------------------------------------------------------- bar chart (M05) */
+/* Twelve columns need room: below ~680px the chart scrolls sideways instead of squeezing the columns
+   until the value labels overlap (bug-report B05). */
+.chart-scroll { overflow-x: auto; overflow-y: hidden; margin-top: 14px; padding-bottom: 2px; }
+.chart { display: flex; align-items: flex-end; gap: 8px; min-width: 680px; }
+.chart-col { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+/* Fixed height so every bar starts at the same line, whatever number of lines a value needs. */
+.chart-value {
+    height: 20px; display: flex; align-items: flex-end; justify-content: center;
+    font-size: 10.5px; line-height: 1.1; color: var(--text-muted); text-align: center;
+    max-width: 100%; overflow-wrap: anywhere; white-space: nowrap;
+}
+.chart-track { width: 100%; height: 176px; display: flex; align-items: flex-end; }
+.chart-bar {
+    width: 100%; max-width: 56px; margin: 0 auto; border-radius: 6px 6px 0 0; background: var(--primary);
+    min-height: 0; transition: height .2s ease;
+}
+.chart-label { font-size: 11px; color: var(--text-muted); text-align: center; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- donut chart (M05) */
+.donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.donut {
+    width: 160px; height: 160px; border-radius: 50%;
+    background: conic-gradient(var(--border) 0 100%);
+}
+.donut-legend { list-style: none; padding: 0; margin: 0; width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.donut-legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.donut-dot { width: 12px; height: 12px; border-radius: 999px; display: inline-block; }
+
+/* ---------------------------------------------------------------- quick-search suggestions (M05) */
+.suggest-list { list-style: none; padding: 0; margin: 0; }
+.suggest-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; border-radius: 8px; cursor: pointer;
+}
+.suggest-item:hover, .suggest-item.active { background: var(--bg-soft); }
+.suggest-name { font-weight: 600; }
+.suggest-type { font-size: 12px; color: var(--text-muted); }
+.suggest-empty, .suggest-loading { padding: 8px 10px; color: var(--text-muted); font-size: 13px; }
+/* M16: the global-search entry that always sits under the customer suggestions. */
+.suggest-all {
+    display: block; margin-top: 4px; padding: 8px 10px;
+    border-top: 1px solid var(--border); border-radius: 8px;
+    font-size: 13px; font-weight: 600; color: var(--primary);
+}
+.suggest-all:hover { background: var(--bg-soft); }
+
+/* ---------------------------------------------------------------- chat (M12) */
+/* The thread scrolls inside a fixed box, so the reply form stays reachable on a phone.
+   `white-space: pre-wrap` belongs to the message text only: on the bubble it would also render
+   the Razor indentation between the meta line and the text as empty lines (B04). */
+.chat-list {
+    display: flex; flex-direction: column; gap: 6px; padding: 16px 20px;
+    height: clamp(280px, 55vh, 560px); overflow-y: auto;
+    background: var(--bg-page);
+}
+.chat-row { display: flex; }
+.chat-row.mine { justify-content: flex-end; }
+.chat-bubble {
+    max-width: min(72%, 520px); padding: 9px 14px 10px;
+    border-radius: 16px 16px 16px 4px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+.chat-row.mine .chat-bubble {
+    background: var(--primary); border-color: var(--primary); color: var(--text-on-primary);
+    border-radius: 16px 16px 4px 16px;
+}
+.chat-meta { font-size: 11px; line-height: 1.4; color: var(--text-muted); margin-bottom: 3px; }
+.chat-row.mine .chat-meta { color: var(--text-on-primary); opacity: .75; }
+.chat-text { font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+
+.chat-reply {
+    display: flex; align-items: flex-end; gap: 8px;
+    padding: 12px 16px; border-top: 1px solid var(--border);
+    background: var(--bg-card);
+}
+.chat-reply .input { resize: none; }
+
+@media (max-width: 480px) {
+    .chat-list { padding: 12px; gap: 4px; }
+    .chat-bubble { max-width: 86%; }
+}
+
+/* Read-only facts of a conversation: label left, value right, never a table for two columns. */
+.chat-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13px; margin: 0; }
+.chat-facts dt { color: var(--text-muted); }
+.chat-facts dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------- feedback history (M14) */
+/* A vertical line of changes: the newest state of a ticket, read top to bottom. */
+.feedback-history { list-style: none; margin: 0; padding: 0 0 0 20px; position: relative; display: flex; flex-direction: column; gap: 14px; }
+.feedback-history::before {
+    content: ""; position: absolute; top: 4px; bottom: 4px; left: 5px;
+    width: 2px; background: var(--border);
+}
+.feedback-history li { position: relative; }
+.feedback-history li::before {
+    content: ""; position: absolute; left: -19px; top: 4px;
+    width: 8px; height: 8px; border-radius: 999px;
+    background: var(--primary); border: 2px solid var(--bg-soft);
+}
+
+/* ---------------------------------------------------------------- survey choices (M14) */
+/* Score buttons are radios in disguise, so a keyboard and a screen reader still work. */
+.survey-choice { display: inline-flex; cursor: pointer; }
+.survey-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.survey-choice span {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 40px; padding: 6px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg-soft); font-size: 14px;
+}
+.survey-choice input:checked + span { background: var(--primary); border-color: var(--primary); color: var(--text-on-primary); }
+.survey-choice input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

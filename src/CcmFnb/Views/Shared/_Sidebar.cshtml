@@ -1,0 +1,48 @@
+@{
+    // Sidebar entries follow the role matrix in design.md section 5.2. The labels come from the
+    // resource files, in the language the user chose.
+    var role = User.GetRole();
+    var currentPath = Context.Request.Path.Value;
+    var soon = L["Nav_ComingSoon"].Value;
+}
+<aside id="side"
+       class="side fixed inset-y-0 left-0 z-40 w-64 flex flex-col -translate-x-full lg:translate-x-0 transition-transform">
+    <div class="h-16 flex items-center gap-3 px-5 font-bold border-b side-brand">
+        <i class="fa-solid fa-handshake-angle text-xl"></i>
+        <span>@L["App_Name"]</span>
+    </div>
+
+    <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+        @foreach (var item in Navigation.ForRole(role))
+        {
+            var isCurrent = Navigation.IsCurrent(item, currentPath);
+            var label = L[item.TitleKey].Value;
+            var title = item.Built ? label : $"{label} — {soon}";
+            <a href="@(item.Built ? item.Url : "#")"
+               class="nav-link @(isCurrent ? "active" : null) @(item.Built ? null : "opacity-60")"
+               data-soon="@(item.Built ? "false" : "true")"
+               data-soon-message="@soon"
+               title="@title">
+                <i class="fa-solid @item.Icon"></i>
+                <span>@label</span>
+            </a>
+        }
+    </nav>
+
+    <div class="p-4 border-t text-sm side-foot flex items-center justify-between gap-3">
+        @* The name opens /profile: the one place a person may look at their own record and change
+           their own password. *@
+        <a href="/profile" class="min-w-0 block hover:opacity-80" title="@L["Nav_Profile"]">
+            <div class="font-semibold side-name truncate">@User.GetDisplayName()</div>
+            <div>@L.Label("Role", role)</div>
+        </a>
+
+        @* The icon sign-out came down from the topbar and sits next to the name; the topbar shows
+           the word "Sign out" in the place the icon used to hold. *@
+        <form method="post" asp-controller="Account" asp-action="Logout" class="shrink-0">
+            <button type="submit" class="btn" aria-label="@L["Topbar_SignOut"]" title="@L["Topbar_SignOut"]">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </form>
+    </div>
+</aside>
